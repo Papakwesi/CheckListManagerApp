@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36301.6
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CheckListManagerApp", "CheckListManagerApp\CheckListManagerApp.csproj", "{7E7C3750-FE2E-43A0-B81D-B6E1FB28574B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7E7C3750-FE2E-43A0-B81D-B6E1FB28574B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7E7C3750-FE2E-43A0-B81D-B6E1FB28574B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7E7C3750-FE2E-43A0-B81D-B6E1FB28574B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7E7C3750-FE2E-43A0-B81D-B6E1FB28574B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5301D058-00A5-4DB2-B3F3-FFF094C54E97}
+	EndGlobalSection
+EndGlobal

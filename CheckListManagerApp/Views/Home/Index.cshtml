@@ -1,0 +1,143 @@
+﻿@model IEnumerable<Checklist>
+
+@{
+    ViewData["Title"] = "Checklists";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #f0f9ff, #e0f7fa);
+        font-family: 'Poppins', sans-serif;
+        color: #2d3748;
+    }
+
+    .page-header {
+        font-size: 2.8rem;
+        font-weight: 800;
+        text-align: center;
+        margin: 30px 0;
+        color: #158cba;
+    }
+
+    .add-btn {
+        display: inline-block;
+        padding: 14px 28px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        border-radius: 14px;
+        border: none;
+        background: linear-gradient(135deg, #158cba, #00bfa6);
+        color: white;
+        text-decoration: none;
+        box-shadow: 0 6px 18px rgba(21, 140, 186, 0.3);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+        .add-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(21, 140, 186, 0.4);
+        }
+
+    .checklist-card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 22px;
+        margin-bottom: 25px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .checklist-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+        }
+
+    .checklist-title {
+        font-size: 1.6rem;
+        font-weight: bold;
+        margin-bottom: 12px;
+        color: #158cba;
+    }
+
+    .checklist-meta {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .tag {
+        background: #e6f7ff;
+        color: #158cba;
+        font-size: 0.85rem;
+        padding: 4px 10px;
+        border-radius: 50px;
+        font-weight: 600;
+    }
+
+    .checklist-description {
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #4a5568;
+        margin-bottom: 18px;
+    }
+
+    .btn-funky {
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-edit {
+        background: #00bfa6;
+        color: white;
+    }
+
+    .btn-remove {
+        background: #e63946;
+        color: white;
+    }
+
+    .btn-funky:hover {
+        transform: scale(1.07);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+</style>
+
+<div class="text-center">
+    <h1 class="page-header">📋 My Checklists</h1>
+    <a asp-action="Create" class="add-btn">+ New Checklist</a>
+</div>
+
+<div class="container mt-5">
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4">
+                <div class="checklist-card">
+                    <h3 class="checklist-title">@item.Title</h3>
+
+                    <div class="checklist-meta">
+                        <span class="tag">👤 @item.Name</span>
+                        <span class="tag">📅 @item.CreatedDate.ToShortDateString()</span>
+                    </div>
+
+                    <p class="checklist-description">@item.Description</p>
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Edit" asp-controller="Home" asp-route-id="@item.Id" class="btn-funky btn-edit">✏️ Edit</a>
+
+                        <form asp-action="Remove" asp-controller="Home" asp-route-id="@item.Id" method="post">
+                            <button type="submit" class="btn-funky btn-remove">❌ Remove</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
